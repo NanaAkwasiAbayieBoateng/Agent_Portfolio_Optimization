@@ -1,0 +1,26 @@
+# Use an official lightweight Python imagery
+FROM python:3.11-slim
+
+# Set environment variables to prevent Python from writing .pyc files
+# and to ensure stdout/stderr is flushed immediately
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Set the working directory within the container
+WORKDIR /app
+
+# Copy the requirements file first to leverage Docker's cache orchestration
+COPY requirements.txt .
+
+# Install the Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the entire project directory into the container
+COPY . .
+
+# Expose the port that FastAPI (Uvicorn) will listen on
+EXPOSE 8000
+
+# Specify the default command to run when the container starts.
+# We run the web server by default.
+CMD ["python", "web_server.py"]
