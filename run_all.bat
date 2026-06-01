@@ -7,7 +7,7 @@ TITLE Sovereign Portfolio OS Launcher
 echo [STATUS] Configuring environment parameters...
 set OLLAMA_NUM_PARALLEL=5
 set OLLAMA_MAX_QUEUE=512
-set AGENT_API_KEY=local_dev_secret_key
+set AGENT_API_KEY=f52ac7c38d323f482a846f4d91358622e721221d2f6f24a3ae429dc005ff4319
 
 :: ==========================================
 :: 2. VERIFY / DOWNLOAD MODEL SILENTLY
